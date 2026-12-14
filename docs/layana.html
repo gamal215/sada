@@ -77,6 +77,7 @@ footer{color:var(--dim);text-align:center;margin-top:24px;font-size:13px}
 <script>
 const audio = new Audio();
 audio.preload = 'none';
+window.player = audio;            // للتشخيص من الكونسول
 let rows = [], current = -1;
 
 function fmt(s) {
@@ -106,20 +107,40 @@ function render(songs) {
   rows.forEach((r, i) => r.addEventListener('click', () => toggle(i, songs)));
 }
 
+function fail(i, msg) {
+  const row = rows[i];
+  if (!row) return;
+  row.classList.remove('on');
+  row.querySelector('.btn').textContent = '▶';
+  row.querySelector('.bar > i').style.width = '0%';
+  const d = row.querySelector('.dur');
+  d.textContent = msg;
+  d.style.color = '#ff9a9a';
+}
+
 function toggle(i, songs) {
-  if (current === i) {
-    if (audio.paused) audio.play(); else audio.pause();
+  if (current === i && audio.src) {
+    if (audio.paused) audio.play().catch(() => fail(i, 'دوس تاني'));
+    else audio.pause();
     return;
   }
   current = i;
   rows.forEach((r, k) => {
     r.classList.toggle('on', k === i);
-    r.querySelector('.btn').textContent = k === i ? '❚❚' : '▶';
+    r.querySelector('.btn').textContent = '▶';
     r.querySelector('.bar > i').style.width = '0%';
+    const d = r.querySelector('.dur');
+    d.style.color = '';
+    d.textContent = songs[k].duration || '';
   });
   audio.src = songs[i].url;
-  audio.play().catch(() => {});
+  const p = audio.play();
+  if (p && p.catch) p.catch(() => fail(i, 'دوس تاني للتشغيل'));
 }
+
+audio.addEventListener('error', () => {
+  if (current >= 0) fail(current, 'الملف مش بيتحمّل');
+});
 
 audio.addEventListener('play', () => {
   if (current >= 0) rows[current].querySelector('.btn').textContent = '❚❚';
@@ -131,6 +152,7 @@ audio.addEventListener('timeupdate', () => {
   if (current < 0) return;
   const row = rows[current];
   if (!row) return;
+  row.querySelector('.dur').style.color = '';
   const pct = audio.duration ? (audio.currentTime / audio.duration * 100) : 0;
   row.querySelector('.bar > i').style.width = pct.toFixed(1) + '%';
   const d = row.querySelector('.dur');
