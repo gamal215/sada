@@ -7,7 +7,7 @@
       "title": "نوري أنا",
       "lang": "عربي",
       "duration": "2:43",
-      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_01_nouri_ana.mp3",
+      "url": "audio/layana_01_nouri_ana.mp3",
       "cover": "covers/nouri-ana.jpg"
     },
     {
@@ -15,7 +15,7 @@
       "title": "My Own Light",
       "lang": "English",
       "duration": "2:57",
-      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_02_my_own_light.mp3",
+      "url": "audio/layana_02_my_own_light.mp3",
       "cover": null
     },
     {
@@ -23,7 +23,7 @@
       "title": "نور مستعار",
       "lang": "عربي",
       "duration": "3:05",
-      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_08_nour_musta3ar.mp3",
+      "url": "audio/layana_08_nour_musta3ar.mp3",
       "cover": null
     },
     {
@@ -31,7 +31,7 @@
       "title": "رسالة لم تُرسل",
       "lang": "عربي",
       "duration": "2:54",
-      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_11_letter_never_sent.mp3",
+      "url": "audio/layana_11_letter_never_sent.mp3",
       "cover": "covers/letter-never-sent.jpg"
     }
   ]
