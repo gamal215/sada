@@ -5,22 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LAYANA</title>
 <style>
-:root{--gold:#E7C46A;--violet:#7B3FBF;--txt:#fff;--dim:rgba(255,255,255,.62);--line:rgba(231,196,106,.28)}
+:root{--gold:#E7C46A;--txt:#fff;--dim:rgba(255,255,255,.62);--line:rgba(231,196,106,.26)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2a1247 0%,#140b22 42%,#07040C 100%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
-.wrap{max-width:680px;margin:0 auto;padding:34px 18px 60px;text-align:center}
-.emblem{width:150px;height:110px;margin:0 auto 10px}
-h1{font-size:40px;letter-spacing:.26em;margin:6px 0 2px;font-weight:800}
-.sub{color:var(--gold);letter-spacing:.08em;margin:0 0 26px;font-size:14px}
-.card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;text-align:right;backdrop-filter:blur(12px)}
-.song{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin:8px 0;text-decoration:none;color:var(--txt)}
-.song b{font-weight:700}
-.song span{color:var(--dim);font-size:13px}
-.play{color:var(--gold);font-size:15px}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2a1247 0%,#140b22 42%,#07040C 100%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:32px 16px 60px}
+.emblem{width:132px;height:98px;margin:0 auto 6px;display:block}
+h1{font-size:38px;letter-spacing:.26em;margin:6px 0 2px;font-weight:800;text-align:center}
+.sub{color:var(--gold);letter-spacing:.06em;margin:0 0 24px;font-size:14px;text-align:center}
+.card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;backdrop-filter:blur(12px)}
+.card > strong{display:block;margin:2px 4px 10px}
+.song{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin:8px 0;cursor:pointer;transition:border-color .18s,background .18s}
+.song:hover{background:rgba(255,255,255,.08)}
+.song.on{border-color:rgba(231,196,106,.65);background:rgba(231,196,106,.09)}
+.cover{width:52px;height:52px;border-radius:12px;flex:0 0 52px;object-fit:cover;background:#1a0f28;display:block}
+.txt{flex:1;min-width:0}
+.title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--dim);font-size:12.5px;display:flex;gap:8px;align-items:center}
+.chip{color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11.5px}
+.btn{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(231,196,106,.12);color:var(--gold);display:grid;place-items:center;font-size:14px}
+.bar{height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
 .empty{color:var(--dim);text-align:center;padding:16px 6px}
+.links{text-align:center}
 .links a{display:inline-block;margin:6px;color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
-footer{color:var(--dim);margin-top:26px;font-size:13px}
-p.bio{color:var(--dim);margin:6px 0 0}
+.bio{color:var(--dim);margin:4px 0 0}
+footer{color:var(--dim);text-align:center;margin-top:24px;font-size:13px}
 </style>
 </head>
 <body>
@@ -38,7 +47,7 @@ p.bio{color:var(--dim);margin:6px 0 0}
 
   <div class="card">
     <strong>أغانيها</strong>
-    <div id="songs"><div class="empty">لسه مفيش أغاني منشورة هنا. أول ما تنزل، بتظهر في المكان ده لوحدها.</div></div>
+    <div id="songs"><div class="empty">بتقرا القائمة…</div></div>
   </div>
 
   <div class="card">
@@ -46,31 +55,98 @@ p.bio{color:var(--dim);margin:6px 0 0}
     <p class="bio">صوت بيغني عربي وإنجليزي، هادي وقت ما تحب وحيوي وقت ما تحب. اللون بتاعها بنفسجي وذهبي.</p>
   </div>
 
-  <div class="card links" style="text-align:center">
+  <div class="card links">
     <a href="index.html">تطبيق Sada</a>
     <a href="https://github.com/gamal215/sada/releases/latest">آخر نسخة</a>
   </div>
 
-  <footer>أعمال LAYANA © LAYANA · الصفحة © جمال أيمن</footer>
+  <footer>أعمال LAYANA © LAYANA</footer>
 </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emb" viewBox="0 0 150 110">
+    <rect width="150" height="110" fill="#180c26"/>
+    <path d="M62 18a37 37 0 1 0 0 74 44 44 0 0 1 0-74z" fill="#E7C46A"/>
+    <g fill="none" stroke="#E7C46A" stroke-opacity=".5" stroke-width="3" stroke-linecap="round">
+      <path d="M92 40a22 22 0 0 1 0 30"/>
+      <path d="M104 30a36 36 0 0 1 0 50"/>
+    </g>
+  </symbol>
+</svg>
+
 <script>
-fetch('songs.json', {cache:'no-store'})
+const audio = new Audio();
+audio.preload = 'none';
+let rows = [], current = -1;
+
+function fmt(s) {
+  if (!isFinite(s) || s <= 0) return '';
+  const m = Math.floor(s / 60), x = Math.floor(s % 60);
+  return m + ':' + (x < 10 ? '0' + x : x);
+}
+
+function render(songs) {
+  const box = document.getElementById('songs');
+  if (!songs.length) {
+    box.innerHTML = '<div class="empty">لسه مفيش أغاني منشورة هنا. أول ما تنزل، بتظهر في المكان ده لوحدها.</div>';
+    return;
+  }
+  box.innerHTML = songs.map((s, i) => {
+    const cover = s.cover
+      ? '<img class="cover" src="' + s.cover + '" alt="">'
+      : '<svg class="cover" viewBox="0 0 150 110" aria-hidden="true"><use href="#emb"/></svg>';
+    return '<div class="song" data-i="' + i + '">'
+      + cover
+      + '<div class="txt"><div class="title">' + s.title + '</div>'
+      + '<div class="meta"><span class="chip">' + (s.lang || '') + '</span><span class="dur">' + (s.duration || '') + '</span></div>'
+      + '<div class="bar"><i></i></div></div>'
+      + '<div class="btn">▶</div></div>';
+  }).join('');
+  rows = Array.from(box.querySelectorAll('.song'));
+  rows.forEach((r, i) => r.addEventListener('click', () => toggle(i, songs)));
+}
+
+function toggle(i, songs) {
+  if (current === i) {
+    if (audio.paused) audio.play(); else audio.pause();
+    return;
+  }
+  current = i;
+  rows.forEach((r, k) => {
+    r.classList.toggle('on', k === i);
+    r.querySelector('.btn').textContent = k === i ? '❚❚' : '▶';
+    r.querySelector('.bar > i').style.width = '0%';
+  });
+  audio.src = songs[i].url;
+  audio.play().catch(() => {});
+}
+
+audio.addEventListener('play', () => {
+  if (current >= 0) rows[current].querySelector('.btn').textContent = '❚❚';
+});
+audio.addEventListener('pause', () => {
+  if (current >= 0) rows[current].querySelector('.btn').textContent = '▶';
+});
+audio.addEventListener('timeupdate', () => {
+  if (current < 0) return;
+  const row = rows[current];
+  if (!row) return;
+  const pct = audio.duration ? (audio.currentTime / audio.duration * 100) : 0;
+  row.querySelector('.bar > i').style.width = pct.toFixed(1) + '%';
+  const d = row.querySelector('.dur');
+  if (audio.duration) d.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+});
+audio.addEventListener('ended', () => {
+  if (current >= 0 && rows[current]) {
+    rows[current].classList.remove('on');
+    rows[current].querySelector('.btn').textContent = '▶';
+    rows[current].querySelector('.bar > i').style.width = '0%';
+  }
+});
+
+fetch('songs.json', {cache: 'no-store'})
   .then(r => r.ok ? r.json() : null)
-  .then(data => {
-    const box = document.getElementById('songs');
-    const songs = (data && data.songs) || [];
-    if (!songs.length) {
-      box.innerHTML = '<div class="empty">لسه مفيش أغاني منشورة هنا. أول ما تنزل، بتظهر في المكان ده لوحدها.</div>';
-      return;
-    }
-    box.innerHTML = songs.map(s => {
-      const dur = s.duration ? '<span>' + s.duration + '</span>' : '';
-      const inner = '<b>' + s.title + '</b>' + dur + '<span class="play">▶</span>';
-      return s.url
-        ? '<a class="song" href="' + s.url + '">' + inner + '</a>'
-        : '<div class="song">' + inner + '</div>';
-    }).join('');
-  })
+  .then(d => render((d && d.songs) || []))
   .catch(() => {
     document.getElementById('songs').innerHTML = '<div class="empty">مش قادر يقرا قائمة الأغاني دلوقتي.</div>';
   });
