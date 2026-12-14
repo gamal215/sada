@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAYANA</title>
+<style>
+:root{--gold:#E7C46A;--violet:#7B3FBF;--txt:#fff;--dim:rgba(255,255,255,.62);--line:rgba(231,196,106,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2a1247 0%,#140b22 42%,#07040C 100%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:34px 18px 60px;text-align:center}
+.emblem{width:150px;height:110px;margin:0 auto 10px}
+h1{font-size:40px;letter-spacing:.26em;margin:6px 0 2px;font-weight:800}
+.sub{color:var(--gold);letter-spacing:.08em;margin:0 0 26px;font-size:14px}
+.card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;text-align:right;backdrop-filter:blur(12px)}
+.song{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin:8px 0;text-decoration:none;color:var(--txt)}
+.song b{font-weight:700}
+.song span{color:var(--dim);font-size:13px}
+.play{color:var(--gold);font-size:15px}
+.empty{color:var(--dim);text-align:center;padding:16px 6px}
+.links a{display:inline-block;margin:6px;color:var(--gold);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+footer{color:var(--dim);margin-top:26px;font-size:13px}
+p.bio{color:var(--dim);margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="emblem" viewBox="0 0 150 110" aria-hidden="true">
+    <path d="M62 8a44 44 0 1 0 0 88 52 52 0 0 1 0-88z" fill="#E7C46A"/>
+    <g fill="none" stroke="#E7C46A" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
+      <path d="M96 36a26 26 0 0 1 0 34"/>
+      <path d="M108 26a42 42 0 0 1 0 54"/>
+      <path d="M120 16a58 58 0 0 1 0 74"/>
+    </g>
+  </svg>
+  <h1>LAYANA</h1>
+  <p class="sub">صوت من مكان تاني</p>
+
+  <div class="card">
+    <strong>أغانيها</strong>
+    <div id="songs"><div class="empty">بيتجهّز…</div></div>
+  </div>
+
+  <div class="card">
+    <strong>عنها</strong>
+    <p class="bio">صوت بيغني عربي وإنجليزي، هادي وقت ما تحب وحيوي وقت ما تحب. اللون بتاعها بنفسجي وذهبي.</p>
+  </div>
+
+  <div class="card links" style="text-align:center">
+    <a href="index.html">تطبيق Sada</a>
+    <a href="https://github.com/gamal215/sada/releases/latest">آخر نسخة</a>
+  </div>
+
+  <footer>أعمال LAYANA © LAYANA · الصفحة © جمال أيمن</footer>
+</div>
+<script>
+fetch('songs.json', {cache:'no-store'})
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    const box = document.getElementById('songs');
+    const songs = (data && data.songs) || [];
+    if (!songs.length) {
+      box.innerHTML = '<div class="empty">لسه مفيش أغاني منشورة هنا. أول ما تنزل، بتظهر في المكان ده لوحدها.</div>';
+      return;
+    }
+    box.innerHTML = songs.map(s => {
+      const dur = s.duration ? '<span>' + s.duration + '</span>' : '';
+      const inner = '<b>' + s.title + '</b>' + dur + '<span class="play">▶</span>';
+      return s.url
+        ? '<a class="song" href="' + s.url + '">' + inner + '</a>'
+        : '<div class="song">' + inner + '</div>';
+    }).join('');
+  })
+  .catch(() => {
+    document.getElementById('songs').innerHTML = '<div class="empty">مش قادر يقرا قائمة الأغاني دلوقتي.</div>';
+  });
+</script>
+</body>
+</html>
