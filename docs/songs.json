@@ -1,5 +1,5 @@
 {
-  "_note": "أغاني LAYANA المنشورة. كل عنصر: n (رقم الألبوم), title, lang, duration, url (ملف صوتي), cover (صورة أو null لشعارها). الصفحة بتقرا الملف ده في كل تحميل، فأي أغنية تتضاف هنا بتظهر لوحدها.",
+  "_note": "أغاني LAYANA المنشورة. كل عنصر: n (رقم الألبوم), title, lang, duration, url (ملف صوتي), cover (صورة أو null لشعارها). الصفحة بتقرا الملف ده في كل تحميل، فأي أغنية تتضاف هنا بتظهر لوحدها. · الليبل: LAYANA Music (بيتكتب في خانة الليبل عند أي توزيع).",
   "updated": "2026-12-14",
   "songs": [
     {
@@ -74,5 +74,6 @@
       "url": "audio/layana_09_the_bill_always_comes.mp3",
       "cover": null
     }
-  ]
+  ],
+  "label": "LAYANA Music"
 }
