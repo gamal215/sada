@@ -118,8 +118,17 @@ function fail(i, msg) {
   d.style.color = '#ff9a9a';
 }
 
+function row0Clean(i) {
+  const row = rows[i];
+  if (!row) return;
+  const d = row.querySelector('.dur');
+  d.style.color = '';
+  d.textContent = '';
+}
+
 function toggle(i, songs) {
   if (current === i && audio.src) {
+    row0Clean(i);
     if (audio.paused) audio.play().catch(() => fail(i, 'دوس تاني'));
     else audio.pause();
     return;
@@ -134,6 +143,7 @@ function toggle(i, songs) {
     d.textContent = songs[k].duration || '';
   });
   audio.src = songs[i].url;
+  row0Clean(i);
   const p = audio.play();
   if (p && p.catch) p.catch(() => fail(i, 'دوس تاني للتشغيل'));
 }
