@@ -1,5 +1,38 @@
 {
-  "_note": "أغاني LAYANA المنشورة. كل عنصر: title, duration, url (ملف صوتي على GitHub Pages أو Releases), cover (اختياري). الصفحة والتطبيق بيقروا الملف ده، فأي أغنية تتضاف هنا بتظهر لوحدها.",
+  "_note": "أغاني LAYANA المنشورة. كل عنصر: n (رقم الألبوم), title, lang, duration, url (ملف صوتي), cover (صورة أو null لشعارها). الصفحة بتقرا الملف ده في كل تحميل، فأي أغنية تتضاف هنا بتظهر لوحدها.",
   "updated": "2026-12-14",
-  "songs": []
+  "songs": [
+    {
+      "n": "01",
+      "title": "نوري أنا",
+      "lang": "عربي",
+      "duration": "2:43",
+      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_01_nouri_ana.mp3",
+      "cover": "covers/nouri-ana.jpg"
+    },
+    {
+      "n": "02",
+      "title": "My Own Light",
+      "lang": "English",
+      "duration": "2:57",
+      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_02_my_own_light.mp3",
+      "cover": null
+    },
+    {
+      "n": "08",
+      "title": "نور مستعار",
+      "lang": "عربي",
+      "duration": "3:05",
+      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_08_nour_musta3ar.mp3",
+      "cover": null
+    },
+    {
+      "n": "11",
+      "title": "رسالة لم تُرسل",
+      "lang": "عربي",
+      "duration": "2:54",
+      "url": "https://github.com/gamal215/sada/releases/download/layana-audio/layana_11_letter_never_sent.mp3",
+      "cover": "covers/letter-never-sent.jpg"
+    }
+  ]
 }
