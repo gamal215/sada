@@ -33,6 +33,46 @@
       "duration": "2:54",
       "url": "audio/layana_11_letter_never_sent.mp3",
       "cover": "covers/letter-never-sent.jpg"
+    },
+    {
+      "n": "04",
+      "title": "عمارين",
+      "lang": "عربي",
+      "duration": "3:01",
+      "url": "audio/layana_04_amarain.mp3",
+      "cover": null
+    },
+    {
+      "n": "05",
+      "title": "Hollow Crown",
+      "lang": "English",
+      "duration": "4:00",
+      "url": "audio/layana_05_hollow_crown.mp3",
+      "cover": null
+    },
+    {
+      "n": "06",
+      "title": "اسمي مش هنا",
+      "lang": "عربي",
+      "duration": "2:58",
+      "url": "audio/layana_06_esmi_mesh_hena.mp3",
+      "cover": null
+    },
+    {
+      "n": "07",
+      "title": "Paper Kingdom",
+      "lang": "English",
+      "duration": "3:48",
+      "url": "audio/layana_07_paper_kingdom.mp3",
+      "cover": null
+    },
+    {
+      "n": "09",
+      "title": "الفاتورة بتيجي دايمًا",
+      "lang": "عربي",
+      "duration": "3:20",
+      "url": "audio/layana_09_the_bill_always_comes.mp3",
+      "cover": null
     }
   ]
 }
