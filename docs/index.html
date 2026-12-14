@@ -72,10 +72,11 @@ fetch('https://api.github.com/repos/gamal215/sada/releases/latest')
     const apk = (rel.assets || []).find(a => a.name.endsWith('.apk'));
     if (!apk) return;
     document.getElementById('dl').href = apk.browser_download_url;
-    const mb = (apk.size / 1048576).toFixed(2);
+    const kb = Math.round(apk.size / 1024);
+    const size = kb >= 1024 ? (kb / 1024).toFixed(1) + ' ميجا' : kb + ' كيلو';
     const d = new Date(apk.updated_at || rel.published_at);
     document.getElementById('meta').textContent =
-      rel.tag_name + ' · ' + mb + ' ميجا · ' + d.toLocaleDateString('ar-EG');
+      rel.tag_name + ' · ' + size + ' · ' + d.toLocaleDateString('ar-EG');
   })
   .catch(() => {});
 </script>
