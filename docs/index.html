@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sada — مشغّل موسيقى</title>
+<style>
+:root{--mint:#7FE3D4;--ink:#06070C;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--txt:#fff;--dim:rgba(255,255,255,.66)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 80% 0%,#16233d 0%,#0a0c14 45%,#06070C 100%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:34px;margin:8px 0 4px;letter-spacing:.5px}
+.sub{color:var(--dim);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(14px)}
+.dl{display:block;text-align:center;background:var(--mint);color:#06251f;font-weight:800;text-decoration:none;padding:16px;border-radius:18px;font-size:18px}
+.dl small{display:block;font-weight:600;opacity:.75;font-size:12.5px;margin-top:4px}
+ul{padding-inline-start:20px;margin:8px 0}
+li{margin:6px 0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+a.plain{color:var(--mint)}
+footer{color:var(--dim);text-align:center;margin-top:26px;font-size:13px}
+.tag{display:inline-block;background:rgba(127,227,212,.15);color:var(--mint);border:1px solid rgba(127,227,212,.35);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Sada</span>
+  <h1>مشغّل موسيقى عربي خفيف</h1>
+  <p class="sub">واجهة عربية، شكل زجاجي، وكلمات متزامنة — وبيشتغل على الموبايلات الضعيفة.</p>
+
+  <div class="card">
+    <a class="dl" id="dl" href="https://github.com/gamal215/sada/releases/latest">نزّل آخر نسخة<small id="meta">بيتحمّل من GitHub Releases</small></a>
+  </div>
+
+  <div class="card">
+    <strong>اللي جواه</strong>
+    <ul>
+      <li>كلمات متزامنة سطر بسطر مع ترجمة اختيارية، ووضع «دوس على السطر» لتوقيت الكلمات بنفسك</li>
+      <li>بحث في المكتبة، ومفضلة بفلتر</li>
+      <li>إحصائيات سماع: وقت السماع وآخر ٧ أيام وأكتر أغنية</li>
+      <li>مؤقت نوم، وبيكمّل من حيث وقفت</li>
+      <li>٤ مظاهر، وأغانيك بتتقرا من الموبايل نفسه — مفيش أغاني جوه التطبيق</li>
+      <li>صفحة خاصة لـ <a class="plain" href="layana.html">LAYANA</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <strong>شكله</strong>
+    <div class="shots">
+      <img src="shot-library.png" alt="المكتبة في Sada">
+      <img src="shot-layana.png" alt="صفحة LAYANA">
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>التثبيت</strong>
+    <ul>
+      <li>نزّل الـAPK من الزرار فوق.</li>
+      <li>لو الموبايل سأل، اسمح بالتثبيت من «مصادر غير معروفة» للمتصفح.</li>
+      <li>افتح الملف وثبّت. التحديث بيتثبت فوق القديم والكلمات والإحصائيات والمفضلة بتفضل.</li>
+    </ul>
+  </div>
+
+  <footer>© جمال أيمن — مجاني، بلا إعلانات</footer>
+</div>
+<script>
+fetch('https://api.github.com/repos/gamal215/sada/releases/latest')
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => {
+    if (!rel) return;
+    const apk = (rel.assets || []).find(a => a.name.endsWith('.apk'));
+    if (!apk) return;
+    document.getElementById('dl').href = apk.browser_download_url;
+    const mb = (apk.size / 1048576).toFixed(2);
+    const d = new Date(apk.updated_at || rel.published_at);
+    document.getElementById('meta').textContent =
+      rel.tag_name + ' · ' + mb + ' ميجا · ' + d.toLocaleDateString('ar-EG');
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
